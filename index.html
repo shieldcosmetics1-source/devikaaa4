@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine ❤️</title>
+
+<style>
+body{
+  margin:0;
+  font-family:system-ui;
+  background:#000;
+  color:white;
+  text-align:center;
+  overflow:hidden;
+}
+
+.page{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+}
+
+img{
+  max-width:85%;
+  max-height:60vh;
+  border-radius:18px;
+  box-shadow:0 0 25px rgba(255,80,140,.4);
+}
+
+h1,h2{margin:12px}
+
+button{
+  padding:14px 26px;
+  font-size:18px;
+  margin:12px;
+  border:none;
+  border-radius:14px;
+}
+
+#yes{background:#ff2e63;color:white;}
+#no{background:white;color:black;position:relative;}
+
+.final{
+  background:linear-gradient(#000,#111);
+}
+
+a.whatsapp{
+  background:#25D366;
+  color:white;
+  padding:16px 26px;
+  border-radius:14px;
+  text-decoration:none;
+  font-size:20px;
+  margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page" id="p1">
+  <img src="childhood.jpg">
+  <h2>I have something to tell you…</h2>
+  <button onclick="next(2)">Next</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="p2" style="display:none">
+  <img src="her.jpg">
+  <h2>Dekho seedhi baat jamta hai toh karo, verna rehne do…</h2>
+  <h2>I knew you were special ❤️</h2>
+  <button onclick="next(3)">Next</button>
+</div>
+
+<!-- PAGE 3 PROPOSAL -->
+<div class="page" id="p3" style="display:none">
+  <h1>Will you be my Valentine?</h1>
+  <h2>Devika gujar ❤️</h2>
+
+  <div>
+    <button id="yes" onclick="accepted()">YES 💖</button>
+    <button id="no" onmouseover="move()" ontouchstart="move()">NO 😜</button>
+  </div>
+</div>
+
+<!-- FINAL -->
+<div class="page final" id="p4" style="display:none">
+  <h1>Thike thike Deal done aaj shaam 7:00 baje tak Sai nirvana 801 pochjana 🤫❤️</h1>
+  <h2>bhai gand fat gyi yeh banate banate 😭😭😭 
+</h2>
+
+  <a class="whatsapp"
+     href="https://wa.me/917058293192?text=I%20said%20YES%20❤️">
+     Send me YES 💬
+  </a>
+</div>
+
+<script>
+function next(n){
+  document.querySelectorAll(".page").forEach(p=>p.style.display="none");
+  document.getElementById("p"+n).style.display="flex";
+}
+
+function move(){
+  const b=document.getElementById("no");
+  b.style.position="absolute";
+  b.style.left=Math.random()*80+"%";
+  b.style.top=Math.random()*80+"%";
+}
+
+function accepted(){
+  next(4);
+}
+</script>
+
+</body>
+</html>
